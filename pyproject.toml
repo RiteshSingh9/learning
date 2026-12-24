@@ -1,0 +1,49 @@
+[project]
+name = "tasks"
+version = "0.1.0"
+description = "Task Management API"
+readme = "README.md"
+authors = [
+    { name = "RiteshSingh9", email = "raunak.singh.visen.9@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "fastapi[standard]>=0.168.4",
+    "pydantic-settings>=2.16.4",
+]
+
+[project.scripts]
+tasks = "tasks:main"
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "httpx>=0.29.0",
+    "pytest>=9.2.0",
+    "ruff>=0.17.8",
+]
+
+[tool.fastapi]
+entrypoint = "tasks.main:app"
+
+[tool.ruff]
+line-length = 100
+target-version = "py314"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",      # Style / syntax errors
+    "F",      # Unused imports, undefined names
+    "I",      # Consistent import sorting
+    "UP",     # Modern Python syntax upgrades
+    "B",      # Bugbear: catches real bugs (e.g., mutable default args)
+    "ASYNC",  # Catches blocking calls inside async def 
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
